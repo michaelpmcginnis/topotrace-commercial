@@ -1,0 +1,12 @@
+direction: down
+start: "Agent collects facts" { shape: oval }
+send: "Send framed archive"
+valid: "Payload valid?" { shape: diamond }
+reject: "Reject and log"
+cook: "Normalize platform facts"
+evaluate: "Evaluate policy/posture"
+publish: "Update API and dashboard" { shape: oval }
+start -> send -> valid
+valid -> reject: "NO"
+valid -> cook: "YES"
+cook -> evaluate -> publish

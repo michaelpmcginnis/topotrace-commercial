@@ -1,0 +1,12 @@
+direction: right
+agents: "Managed-host agents"
+ingest: "TOPOTRACE1 ingest"
+cook: "Platform cook pipeline"
+store: "Store interface" { shape: cylinder }
+api: "REST API + evaluator"
+ui: "Embedded web UI"
+agents -> ingest: "snapshots"
+ingest -> cook: "raw facts"
+cook -> store: "normalized facts"
+store -> api: "queries + policy"
+api -> ui: "JSON + static UI"

@@ -1,0 +1,13 @@
+direction: right
+agent: "Agent identity"
+ingress: "Bounded ingest parser"
+raw: "Isolated snapshot area" { shape: cylinder }
+rbac: "API RBAC gate"
+store: "Inventory store" { shape: cylinder }
+audit: "Audit trail" { shape: cylinder }
+bypass: "Unauthenticated API write" { style.stroke-dash: 4 }
+agent -> ingress: "PERMIT FRAME"
+ingress -> raw: "VALIDATED"
+rbac -> store: "AUTHORIZED"
+rbac -> audit: "RECORD"
+bypass -> rbac: "DENY" { style.stroke-dash: 4 }
